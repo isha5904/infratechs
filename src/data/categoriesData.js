@@ -59,7 +59,7 @@ export const publishedCategories = [
     title: 'File Management & PC Utilities',
     shortDescription: 'Disk cleaners, system optimizers, cache managers, and file archivers for Windows workstations.',
     iconName: 'Cpu',
-    count: '2 Tools • 2 Guides',
+    count: '1 Tool • 3 Guides',
     color: 'cyan'
   },
   {

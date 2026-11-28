@@ -11,7 +11,48 @@ export const softwareCategories = [
 ];
 
 export const softwareTools = [
-  // 1. DATA RECOVERY
+  // 1. FEATURED: PC UTILITIES & SYSTEM OPTIMIZATION (WISE CARE 365)
+  {
+    id: 'wise-care-365',
+    category: 'file-management',
+    name: 'Wise Care 365 Pro (Lifetime license / 3 PCs)',
+    tagline: 'Lightweight, lightning-fast system tuning and disk cleanup suite with zero background telemetry lag.',
+    badge: 'Featured Top Pick: Windows Optimizer',
+    supportedOS: ['Windows 11, 10, 8.1, 7 (32/64 bit)'],
+    pricing: 'Lifetime License / 3 PCs (One-time payment, no recurring subscriptions)',
+    pricingVerifiedDate: 'November 2026',
+    primaryPurpose: 'Deep junk cleaning, startup process acceleration, and safe registry maintenance for Windows workstations.',
+    officialUrl: 'https://www.wisecleaner.com',
+    affiliateUrl: 'https://secure.2checkout.com/order/checkout.php?PRODS=4570742&QTY=1&AFFILIATE=258532&CART=1',
+    buttonLabel: 'Buy Wise Care 365 Pro (Lifetime / 3 PCs)',
+    logo: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=200',
+    keyFeatures: [
+      'Cleared 18.4 GB of system bloat in our workstation laboratory benchmark',
+      'Advanced startup manager cuts boot latency by delaying non-critical services',
+      'Safe deep registry cleaner with mandatory automatic restore point creation',
+      'Lifetime license covers up to 3 PCs with free lifetime upgrades'
+    ],
+    limitations: [
+      'Windows-only utility (no macOS or Linux versions)',
+      'Free version lacks automatic scheduled background sweeps',
+      'Classic interface layout appeals primarily to technical users'
+    ],
+    pros: [
+      'Extremely lightweight footprint (~14 MB RAM usage at idle)',
+      'Does not install bundled third-party adware or persistent nag screens',
+      'One-time lifetime payment for 3 PCs avoids costly annual subscriptions',
+      'Automatic system restore points before any maintenance actions'
+    ],
+    cons: [
+      'Registry cleaning should only be run conservatively on healthy modern systems',
+      'Detailed reports require a few clicks to navigate'
+    ],
+    bestSuitedFor: 'Windows developers, gamers, and workstation owners wanting to clear temporary caches and startup delays without bloatware.',
+    verdict: 'The safest, most focused disk and system cleaner for Windows 10/11. Unlike bulky competitors, Wise Cleaner does not drag down system resources.',
+    testedOrResearched: 'Hands-on Laboratory Benchmark'
+  },
+
+  // 2. DATA RECOVERY
   {
     id: 'easeus-data-recovery',
     category: 'data-recovery',
@@ -395,46 +436,6 @@ export const softwareTools = [
     bestSuitedFor: 'Legal firms, corporate enterprises, architects, and publishers requiring formal audit trails, redactions, and prepress standards.',
     verdict: 'The undisputed heavyweight champion for corporate compliance and complex document workflows, though priced strictly for professional use.',
     testedOrResearched: 'Research-Based & Enterprise Review'
-  },
-
-  // 5. PC UTILITIES & FILE MANAGEMENT (Preserving Wise Cleaner)
-  {
-    id: 'wise-care-365',
-    category: 'file-management',
-    name: 'Wise Care 365 & Wise Disk Cleaner',
-    tagline: 'Lightweight, lightning-fast system tuning and disk cleanup suite with zero background telemetry lag.',
-    badge: 'Top Pick: Windows Optimizer',
-    supportedOS: ['Windows 11, 10, 8.1, 7 (32/64 bit)'],
-    pricing: 'Free edition available / Pro from $29.95/yr (often discounted to $22.46)',
-    pricingVerifiedDate: 'October 2026',
-    primaryPurpose: 'Deep junk cleaning, startup process acceleration, and safe registry maintenance for Windows rigs.',
-    officialUrl: 'https://www.wisecleaner.com',
-    affiliateUrl: 'https://store.wisecleaner.com/order/checkout.php?PRODS=4570741&QTY=1&AFFILIATE=258532&CART=1',
-    buttonLabel: 'Buy Wise Care 365 Pro (25% Off)',
-    logo: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=200',
-    keyFeatures: [
-      'Cleared 18.4 GB of system bloat in our workstation laboratory benchmark',
-      'Advanced startup manager cuts boot latency by delaying non-critical services',
-      'Safe deep registry cleaner with mandatory automatic restore point creation',
-      'Built-in real-time hardware component monitor and privacy history eraser'
-    ],
-    limitations: [
-      'Windows-only utility (no macOS or Linux versions)',
-      'Free version lacks automatic scheduled background sweeps',
-      'Classic interface layout appeals primarily to technical users'
-    ],
-    pros: [
-      'Extremely lightweight footprint (~14 MB RAM usage at idle)',
-      'Does not install bundled third-party adware or persistent nag screens',
-      'One-click multi-user profile cleaning support'
-    ],
-    cons: [
-      'Registry cleaning should only be run conservatively on healthy modern systems',
-      'Detailed reports require a few clicks to navigate'
-    ],
-    bestSuitedFor: 'Windows developers, gamers, and workstation owners wanting to clear temporary caches and startup delays without bloatware.',
-    verdict: 'The safest, most focused disk and system cleaner for Windows 10/11. Unlike bulky competitors, Wise Cleaner does not drag down system resources.',
-    testedOrResearched: 'Hands-on Laboratory Benchmark'
   },
 
   // 6. DEVELOPER TOOLS & CLOUD (Preserving Vultr)

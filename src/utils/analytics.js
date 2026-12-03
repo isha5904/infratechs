@@ -7,7 +7,7 @@ let gtmInitialized = false;
 
 export function getAnalyticsConfig() {
   return {
-    gaMeasurementId: (import.meta.env.VITE_GA_MEASUREMENT_ID || '').trim(),
+    gaMeasurementId: (import.meta.env.VITE_GA_MEASUREMENT_ID || 'G-NJPXD0JFQL').trim(),
     gtmId: (import.meta.env.VITE_GTM_ID || '').trim()
   };
 }

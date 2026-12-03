@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 3000",
     "build": "vite build && node scripts/generate-seo-pages.mjs",
-    "preview": "vite preview --host 127.0.0.1 --port 3000"
+    "preview": "vite preview --host 127.0.0.1 --port 3000",
+    "blogs:status": "node scripts/publish-scheduled-posts.mjs --status",
+    "blogs:publish": "node scripts/publish-scheduled-posts.mjs --next --limit=1"
   },
   "dependencies": {
     "lucide-react": "^1.16.0",

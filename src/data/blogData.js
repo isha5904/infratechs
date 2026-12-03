@@ -1,3 +1,5 @@
+import { autoPublishedBlogs } from './autoPublishedBlogs.js';
+
 export const blogCategories = [
   { id: 'all', label: 'All Content' },
   { id: 'guides', label: 'How-to Guides' },
@@ -11,7 +13,7 @@ export const blogCategories = [
   { id: 'developer-tools', label: 'Developer Infrastructure' }
 ];
 
-export const blogPosts = [
+const coreBlogPosts = [
   // 1. TOP FEATURED: WISE CARE 365 PRO REVIEW & BENCHMARK
   {
     slug: 'wise-cleaner-review-2026',
@@ -1269,4 +1271,13 @@ export const blogPosts = [
     relatedSlugs: ['desktop-software-vs-online-tools', 'how-to-evaluate-software-pricing-subscriptions', 'backup-software-essential-features']
   }
 ];
+
+// Keep featured #1 post (Wise Care 365 Pro) permanently at top,
+// followed immediately by daily scheduled auto-published guides, then core evergreen articles.
+export const blogPosts = [
+  coreBlogPosts[0],
+  ...autoPublishedBlogs,
+  ...coreBlogPosts.slice(1)
+];
+
 

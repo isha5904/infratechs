@@ -1,11 +1,13 @@
-export const publishedCategories = [
+import { softwareTools } from './softwareData.js';
+import { blogPosts } from './blogData.js';
+
+const baseCategories = [
   {
     id: 'data-recovery',
     slug: 'data-recovery',
     title: 'Data Recovery',
     shortDescription: 'Utilities and file recovery software for restoring lost partitions, accidentally deleted files, and damaged storage media.',
     iconName: 'Database',
-    count: '3 Tools • 2 Guides',
     color: 'emerald'
   },
   {
@@ -14,7 +16,6 @@ export const publishedCategories = [
     title: 'Backup & Data Protection',
     shortDescription: 'Disk imaging, differential backup tools, and automated local & cloud backup systems for complete workstation security.',
     iconName: 'HardDrive',
-    count: '3 Tools • 1 Guide',
     color: 'sky'
   },
   {
@@ -23,7 +24,6 @@ export const publishedCategories = [
     title: 'Mobile Utilities',
     shortDescription: 'Device management, cross-platform Android/iOS data migration, backup, and desktop synchronizers.',
     iconName: 'Smartphone',
-    count: '2 Tools • 1 Guide',
     color: 'indigo'
   },
   {
@@ -32,7 +32,6 @@ export const publishedCategories = [
     title: 'PDF & Document Tools',
     shortDescription: 'Desktop and web-based PDF editors, OCR scanners, converters, and form management software.',
     iconName: 'FileText',
-    count: '2 Tools • 1 Guide',
     color: 'rose'
   },
   {
@@ -41,7 +40,6 @@ export const publishedCategories = [
     title: 'Security & Privacy',
     shortDescription: 'Open-source password vaults, anti-malware scanners, and software evaluation guides for workstation security.',
     iconName: 'Shield',
-    count: '2 Tools • 3 Guides',
     color: 'amber'
   },
   {
@@ -50,7 +48,6 @@ export const publishedCategories = [
     title: 'Productivity Software',
     shortDescription: 'Local-first Markdown knowledge bases, open-source office suites, and workflow applications with zero subscription lock-in.',
     iconName: 'Sparkles',
-    count: '2 Tools • 1 Guide',
     color: 'purple'
   },
   {
@@ -59,7 +56,6 @@ export const publishedCategories = [
     title: 'File Management & PC Utilities',
     shortDescription: 'Disk cleaners, system optimizers, cache managers, and file archivers for Windows workstations.',
     iconName: 'Cpu',
-    count: '1 Tool • 3 Guides',
     color: 'cyan'
   },
   {
@@ -68,7 +64,15 @@ export const publishedCategories = [
     title: 'Developer Tools',
     shortDescription: 'Cloud compute infrastructure, SaaS architecture blueprints, and engineering guides for technical teams.',
     iconName: 'Terminal',
-    count: '1 Tool • 2 Guides',
     color: 'blue'
   }
 ];
+
+export const publishedCategories = baseCategories.map((cat) => {
+  const toolCount = softwareTools.filter((t) => t.category === cat.id).length;
+  const guideCount = blogPosts.filter((p) => p.category === cat.id).length;
+  return {
+    ...cat,
+    count: `${toolCount} ${toolCount === 1 ? 'Tool' : 'Tools'} • ${guideCount} ${guideCount === 1 ? 'Guide' : 'Guides'}`
+  };
+});

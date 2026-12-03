@@ -1,0 +1,62 @@
+name: Daily Blog Auto-Publisher (Infratechs)
+
+on:
+  schedule:
+    # Twice daily automated publishing:
+    # Slot 1: 09:00 AM IST (03:30 UTC) -> publishes 1 due post
+    - cron: '30 3 * * *'
+    # Slot 2: 06:00 PM IST (12:30 UTC) -> publishes 1 due post
+    - cron: '30 12 * * *'
+  workflow_dispatch:
+    inputs:
+      posts_count:
+        description: 'Number of queued posts to publish now (1 or 2)'
+        required: true
+        default: '1'
+
+permissions:
+  contents: write
+
+jobs:
+  publish-daily-blogs:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Publish scheduled post(s) from editorial queue
+        run: |
+          LIMIT="${{ github.event.inputs.posts_count || '1' }}"
+          node scripts/publish-scheduled-posts.mjs --next --limit="$LIMIT"
+
+      - name: Rebuild static SEO pages and sitemap if content changed
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            npm run build
+          else
+            echo "No scheduled posts published in this slot; skipping rebuild."
+          fi
+
+      - name: Commit and push published blog(s) to main
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "Infratechs Auto-Publisher"
+            git config user.email "support@infratechs.online"
+            git add src/data/autoPublishedBlogs.js src/data/scheduledBlogQueue.json public/sitemap.xml
+            git commit -m "Auto-publish scheduled daily guide(s) & update SEO sitemap [skip ci-loop]"
+            git push origin main
+          else
+            echo "Nothing to commit."
+          fi

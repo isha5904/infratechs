@@ -146,5 +146,113 @@ export const comparisonsData = [
       }
     ],
     editorialSummary: 'For 95% of everyday users, PDFgear eliminates the need to pay for Adobe Acrobat. It allows direct text edits, OCR, and page reorganization for free. Only enterprise organizations with strict legal audit trail requirements or print shops requiring PDF/X preflight checks genuinely need Acrobat Pro.'
+  },
+  {
+    id: 'security-password-managers-comparison',
+    slug: 'best-password-managers-security-comparison',
+    title: 'Password Managers & Security Suites: Bitwarden vs. 1Password vs. Windows Defender',
+    subtitle: 'Comparing zero-knowledge credential vaults and endpoint defense options across open-source transparency, passkey support, and annual pricing.',
+    category: 'security',
+    lastUpdated: 'December 2026',
+    disclosureText: 'Security recommendations are evaluated on third-party audit history, encryption architecture, and pricing fairness. Links below direct to official vendor websites.',
+    products: [
+      {
+        name: 'Bitwarden',
+        badge: 'Best Value & Open Source',
+        testedScore: '4.9 / 5',
+        supportedOS: 'Windows, macOS, Linux, iOS, Android, Browsers',
+        encryptionStandard: 'Zero-Knowledge AES-256 + Argon2id (Audited)',
+        passkeySupport: 'Full Passkey (WebAuthn) storage & cross-platform sync',
+        freeTier: 'Unlimited passwords across unlimited devices',
+        pricingModel: 'Free Forever / Premium $10.00/year',
+        bestSuitedFor: 'Privacy-conscious individuals, developers, and families seeking low-cost open-source security',
+        keyLimitation: 'Integrated TOTP 2FA generator and encrypted file attachments require $10/yr Premium',
+        actionLabel: 'Visit Official Website',
+        actionUrl: 'https://bitwarden.com'
+      },
+      {
+        name: '1Password',
+        badge: 'Best Polished UX & Families',
+        testedScore: '4.8 / 5',
+        supportedOS: 'Windows, macOS, Linux, iOS, Android',
+        encryptionStandard: 'AES-256 + 128-bit Secret Key architecture',
+        passkeySupport: 'Seamless desktop, mobile, and browser passkey autofill',
+        freeTier: 'No free tier (14-day trial only)',
+        pricingModel: '$35.88/year Individual / $59.88/year Family (up to 5)',
+        bestSuitedFor: 'Non-technical households and corporate teams prioritizing streamlined UX and Watchtower alerts',
+        keyLimitation: 'Proprietary closed-source client; no permanent free tier',
+        actionLabel: 'Visit Official Website',
+        actionUrl: 'https://1password.com'
+      },
+      {
+        name: 'Malwarebytes Standard',
+        badge: 'Best Second-Opinion Scanner',
+        testedScore: '4.5 / 5',
+        supportedOS: 'Windows 11/10, macOS, iOS, Android',
+        encryptionStandard: 'Cloud signature + behavioral exploit detection',
+        passkeySupport: 'N/A (Focused endpoint antimalware)',
+        freeTier: 'Unlimited manual on-demand malware/adware scans',
+        pricingModel: 'Free Scanner / Real-time Standard from $44.99/year',
+        bestSuitedFor: 'Users needing targeted PUP, adware, and scam domain defense alongside Windows Defender',
+        keyLimitation: 'Real-time protection requires annual plan; frequent upgrade reminders on Free mode',
+        actionLabel: 'Visit Official Website',
+        actionUrl: 'https://www.malwarebytes.com'
+      }
+    ],
+    editorialSummary: 'For everyday credential hygiene, Bitwarden delivers audited open-source cryptography for $0 (or just $10/yr for integrated TOTP and hardware keys), outperforming legacy closed vaults on price. Pair a dedicated password manager with built-in OS defenses and occasional Malwarebytes on-demand scans for strong layered workstation security.'
+  },
+  {
+    id: 'productivity-office-comparison',
+    slug: 'best-local-first-productivity-software-comparison',
+    title: 'Productivity Suites & Notes: LibreOffice vs. Obsidian vs. Microsoft 365',
+    subtitle: 'Evaluating local-first data ownership and perpetual zero-cost workflows against cloud-dependent office subscriptions.',
+    category: 'productivity',
+    lastUpdated: 'December 2026',
+    disclosureText: 'Infratechs compares productivity tools strictly on file format longevity, offline responsiveness, and 3-year total cost of ownership.',
+    products: [
+      {
+        name: 'LibreOffice',
+        badge: 'Best Free Offline Office Suite',
+        testedScore: '4.7 / 5',
+        supportedOS: 'Windows 11/10, macOS, Linux',
+        dataOwnership: '100% local files (.odt, .docx, .xlsx) with zero cloud lock-in',
+        offlineSpeed: 'Instant native desktop compilation',
+        collaboration: 'File-based change tracking (no live multiplayer co-editing)',
+        pricingModel: '100% Free & Open Source (MPL-2.0)',
+        bestSuitedFor: 'Individuals, writers, and small teams avoiding $69.99/yr subscription fees',
+        keyLimitation: 'Complex Excel VBA macros require adaptation; UI defaults need switching to Tabbed Ribbon for familiarity',
+        actionLabel: 'Visit Official Website',
+        actionUrl: 'https://www.libreoffice.org'
+      },
+      {
+        name: 'Obsidian',
+        badge: 'Best Long-Term Knowledge Base',
+        testedScore: '4.9 / 5',
+        supportedOS: 'Windows, macOS, Linux, iOS, Android',
+        dataOwnership: '100% local Markdown (.md) plain-text files stored in your folders',
+        offlineSpeed: 'Sub-50ms instant search across thousands of notes',
+        collaboration: 'Optional Obsidian Sync ($4/mo) for multi-device personal sync',
+        pricingModel: 'Free for Personal Use / Optional Sync $48/year',
+        bestSuitedFor: 'Researchers, developers, and technical writers organizing interconnected reference libraries',
+        keyLimitation: 'No native Google-Docs-style real-time shared cursor editing',
+        actionLabel: 'Visit Official Website',
+        actionUrl: 'https://obsidian.md'
+      },
+      {
+        name: 'Microsoft 365 Personal',
+        badge: 'Enterprise Compatibility Standard',
+        testedScore: '4.6 / 5',
+        supportedOS: 'Windows, macOS, Web, iOS, Android',
+        dataOwnership: 'Local OOXML + OneDrive cloud storage dependency',
+        offlineSpeed: 'Desktop apps work offline; Web tier requires connectivity',
+        collaboration: 'Real-time co-authoring and tracked comments',
+        pricingModel: 'Subscription from $69.99/year Personal (higher tiers for AI)',
+        bestSuitedFor: 'Corporate environments dependent on complex Power Query Excel sheets and SharePoint sync',
+        keyLimitation: 'Requires perpetual annual rent; account cancellation restricts desktop editing to read-only mode',
+        actionLabel: 'Visit Official Website',
+        actionUrl: 'https://www.microsoft.com/microsoft-365'
+      }
+    ],
+    editorialSummary: 'If your goal is long-term document ownership without recurring subscription bills, combining LibreOffice (for formal documents and spreadsheets) with Obsidian (for fast interconnected research notes) eliminates ongoing rent completely while preserving universal standard file formats.'
   }
 ];

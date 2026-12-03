@@ -1,8 +1,14 @@
 import React, { useEffect } from 'react';
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import CookiePopup from './components/CookiePopup';
+import { useCookies } from './context/CookieContext';
+import {
+  initAnalyticsIfConsented,
+  trackPageView,
+  trackOutboundClick
+} from './utils/analytics';
 import HomePage from './pages/HomePage';
 import SoftwareDirectoryPage from './pages/SoftwareDirectoryPage';
 import ReviewsPage from './pages/ReviewsPage';
@@ -18,9 +24,11 @@ import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
 import TermsConditionsPage from './pages/TermsConditionsPage';
 import RefundPolicyPage from './pages/RefundPolicyPage';
 import DevelopmentServicesPage from './pages/DevelopmentServicesPage';
+import NotFoundPage from './pages/NotFoundPage';
 
-function ScrollToTop() {
+function ScrollAndAnalyticsTracker() {
   const { pathname, hash } = useLocation();
+  const { preferences } = useCookies();
 
   useEffect(() => {
     if (hash) {
@@ -33,15 +41,44 @@ function ScrollToTop() {
     window.scrollTo(0, 0);
   }, [pathname, hash]);
 
+  useEffect(() => {
+    if (preferences.analytics) {
+      initAnalyticsIfConsented(true);
+      const timer = setTimeout(() => {
+        trackPageView(pathname, document.title, true);
+      }, 60);
+      return () => clearTimeout(timer);
+    }
+  }, [pathname, preferences.analytics]);
+
+  useEffect(() => {
+    if (!preferences.analytics) return;
+    const handleClick = (e) => {
+      const link = e.target.closest('a[href^="http"]');
+      if (!link) return;
+      const href = link.getAttribute('href') || '';
+      if (href.startsWith('https://infratechs.online')) return;
+      const rel = (link.getAttribute('rel') || '').toLowerCase();
+      trackOutboundClick({
+        url: href,
+        linkText: link.textContent?.trim() || '',
+        isSponsored: rel.includes('sponsored'),
+        analyticsAllowed: preferences.analytics
+      });
+    };
+    document.addEventListener('click', handleClick);
+    return () => document.removeEventListener('click', handleClick);
+  }, [preferences.analytics]);
+
   return null;
 }
 
 export default function App() {
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200">
-      <ScrollToTop />
+      <ScrollAndAnalyticsTracker />
       <Header />
-      
+
       <main className="flex-grow">
         <Routes>
           <Route path="/" element={<HomePage />} />
@@ -49,10 +86,10 @@ export default function App() {
           <Route path="/reviews" element={<ReviewsPage />} />
           <Route path="/comparisons" element={<ComparisonsPage />} />
           <Route path="/guides" element={<GuidesPage />} />
-          <Route path="/blog" element={<GuidesPage />} />
+          <Route path="/blog" element={<Navigate to="/guides" replace />} />
           <Route path="/blog/:slug" element={<BlogPostPage />} />
           <Route path="/category/:categoryId" element={<CategoryPage />} />
-          
+
           <Route path="/about" element={<AboutPage />} />
           <Route path="/editorial-policy" element={<EditorialPolicyPage />} />
           <Route path="/affiliate-disclosure" element={<AffiliateDisclosurePage />} />
@@ -63,6 +100,9 @@ export default function App() {
 
           {/* Preserved legacy developer services route */}
           <Route path="/services" element={<DevelopmentServicesPage />} />
+
+          {/* Clean 404 Catch-All prevents Soft 404 indexation */}
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
 

@@ -14,9 +14,28 @@ import {
 import { softwareTools } from '../data/softwareData';
 import { blogPosts } from '../data/blogData';
 import AffiliateNoticeBox from '../components/AffiliateNoticeBox';
+import SEOHead from '../components/SEOHead';
+import {
+  STATIC_PAGE_SEO,
+  buildOrganizationSchema,
+  buildCollectionPageSchema,
+  buildBreadcrumbSchema
+} from '../utils/seoSchemas';
 
 export default function ReviewsPage() {
   const [selectedFilter, setSelectedFilter] = useState('all');
+
+  const seo = STATIC_PAGE_SEO.reviews;
+  const schemas = [
+    buildOrganizationSchema(),
+    buildCollectionPageSchema({
+      url: seo.path,
+      title: seo.title,
+      description: seo.description,
+      items: softwareTools.map((t) => ({ name: t.name, url: `/category/${t.category}` }))
+    }),
+    buildBreadcrumbSchema(seo.breadcrumb)
+  ];
 
   const reviewsList = softwareTools.filter((tool) => {
     if (selectedFilter === 'tested') return tool.testedOrResearched.includes('Hands-on');
@@ -25,6 +44,12 @@ export default function ReviewsPage() {
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 py-12 px-4 sm:px-6 lg:px-8 transition-colors">
+      <SEOHead
+        title={seo.title}
+        description={seo.description}
+        path={seo.path}
+        schemas={schemas}
+      />
       <div className="max-w-7xl mx-auto space-y-10">
         
         {/* Breadcrumb */}

@@ -29,12 +29,26 @@ import { publishedCategories } from '../data/categoriesData';
 import { siteConfig } from '../data/founderData';
 import ComparisonTable from '../components/ComparisonTable';
 import AffiliateNoticeBox from '../components/AffiliateNoticeBox';
+import SEOHead from '../components/SEOHead';
+import {
+  STATIC_PAGE_SEO,
+  buildOrganizationSchema,
+  buildWebSiteSchema,
+  buildWebPageSchema
+} from '../utils/seoSchemas';
 
 export default function HomePage() {
   const latestGuides = blogPosts.filter((p) => p.articleType === 'guide').slice(0, 4);
   const featuredArticles = blogPosts.slice(0, 6);
   const dataRecoveryComparison = comparisonsData.find((c) => c.id === 'data-recovery-comparison');
   const backupComparison = comparisonsData.find((c) => c.id === 'backup-software-comparison');
+
+  const seo = STATIC_PAGE_SEO.home;
+  const homeSchemas = [
+    buildOrganizationSchema(),
+    buildWebSiteSchema(),
+    buildWebPageSchema({ url: seo.path, title: seo.title, description: seo.description })
+  ];
 
   const getCategoryIcon = (iconName) => {
     switch (iconName) {
@@ -52,7 +66,13 @@ export default function HomePage() {
 
   return (
     <div className="space-y-16 sm:space-y-24 pb-20">
-      
+      <SEOHead
+        title={seo.title}
+        description={seo.description}
+        path={seo.path}
+        schemas={homeSchemas}
+      />
+
       {/* A. HERO SECTION */}
       <section className="relative overflow-hidden pt-12 pb-16 lg:pt-20 lg:pb-24 border-b border-slate-200/80 dark:border-slate-800/80 bg-gradient-to-b from-white via-sky-50/20 to-slate-50 dark:from-slate-950 dark:via-slate-900/40 dark:to-slate-950">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -240,8 +260,11 @@ export default function HomePage() {
                   <img
                     src={article.coverImage}
                     alt={article.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    width={640}
+                    height={360}
                     loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute top-3 left-3">
                     <span className="px-2.5 py-1 rounded-full bg-slate-900/80 backdrop-blur-md text-white text-[10px] font-bold">
@@ -280,6 +303,10 @@ export default function HomePage() {
                   <img
                     src={article.author.avatar}
                     alt={article.author.name}
+                    width={24}
+                    height={24}
+                    loading="lazy"
+                    decoding="async"
                     className="w-6 h-6 rounded-full object-cover"
                   />
                   <span className="text-xs text-slate-700 dark:text-slate-300 font-medium">

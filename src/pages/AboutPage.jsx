@@ -14,10 +14,27 @@ import {
   UserCheck
 } from 'lucide-react';
 import { siteConfig, founderData } from '../data/founderData';
+import SEOHead from '../components/SEOHead';
+import {
+  STATIC_PAGE_SEO,
+  buildOrganizationSchema,
+  buildPersonSchema,
+  buildWebPageSchema,
+  buildBreadcrumbSchema
+} from '../utils/seoSchemas';
 
 export default function AboutPage() {
+  const seo = STATIC_PAGE_SEO.about;
+  const schemas = [
+    buildOrganizationSchema(),
+    buildPersonSchema(founderData),
+    buildWebPageSchema({ url: seo.path, title: seo.title, description: seo.description, type: 'AboutPage' }),
+    buildBreadcrumbSchema(seo.breadcrumb)
+  ];
+
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 py-12 sm:py-16 px-4 sm:px-6 lg:px-8 transition-colors">
+      <SEOHead title={seo.title} description={seo.description} path={seo.path} schemas={schemas} />
       <div className="max-w-4xl mx-auto space-y-12">
         
         {/* Breadcrumb */}

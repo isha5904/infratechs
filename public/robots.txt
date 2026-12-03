@@ -1,4 +1,10 @@
+# Infratechs.online Robots Exclusion & Sitemap Directive
 User-agent: *
 Allow: /
+
+# Allow essential CSS/JS assets for full Googlebot page rendering
+Allow: /assets/
+Allow: /*.js$
+Allow: /*.css$
 
 Sitemap: https://infratechs.online/sitemap.xml

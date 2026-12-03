@@ -14,7 +14,7 @@ export const publishedCategories = [
     title: 'Backup & Data Protection',
     shortDescription: 'Disk imaging, differential backup tools, and automated local & cloud backup systems for complete workstation security.',
     iconName: 'HardDrive',
-    count: '3 Tools • 2 Guides',
+    count: '3 Tools • 1 Guide',
     color: 'sky'
   },
   {
@@ -23,7 +23,7 @@ export const publishedCategories = [
     title: 'Mobile Utilities',
     shortDescription: 'Device management, cross-platform Android/iOS data migration, backup, and desktop synchronizers.',
     iconName: 'Smartphone',
-    count: '3 Tools • 1 Guide',
+    count: '2 Tools • 1 Guide',
     color: 'indigo'
   },
   {
@@ -32,23 +32,23 @@ export const publishedCategories = [
     title: 'PDF & Document Tools',
     shortDescription: 'Desktop and web-based PDF editors, OCR scanners, converters, and form management software.',
     iconName: 'FileText',
-    count: '3 Tools • 1 Guide',
+    count: '2 Tools • 1 Guide',
     color: 'rose'
   },
   {
     id: 'security',
     slug: 'security',
     title: 'Security & Privacy',
-    shortDescription: 'Malware scanners, anti-ransomware protection, and secure data sanitizers for workstation privacy.',
+    shortDescription: 'Open-source password vaults, anti-malware scanners, and software evaluation guides for workstation security.',
     iconName: 'Shield',
-    count: '2 Tools • 2 Guides',
+    count: '2 Tools • 3 Guides',
     color: 'amber'
   },
   {
     id: 'productivity',
     slug: 'productivity',
     title: 'Productivity Software',
-    shortDescription: 'Workflow optimization suites, offline knowledge bases, note-taking apps, and document processors.',
+    shortDescription: 'Local-first Markdown knowledge bases, open-source office suites, and workflow applications with zero subscription lock-in.',
     iconName: 'Sparkles',
     count: '2 Tools • 1 Guide',
     color: 'purple'
@@ -66,9 +66,9 @@ export const publishedCategories = [
     id: 'developer-tools',
     slug: 'developer-tools',
     title: 'Developer Tools',
-    shortDescription: 'Cloud compute infrastructure, code editors, and development workstation utilities for technical teams.',
+    shortDescription: 'Cloud compute infrastructure, SaaS architecture blueprints, and engineering guides for technical teams.',
     iconName: 'Terminal',
-    count: '2 Tools • 2 Guides',
+    count: '1 Tool • 2 Guides',
     color: 'blue'
   }
 ];

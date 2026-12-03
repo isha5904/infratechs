@@ -11,6 +11,60 @@
   }
 }
 
+/* Rich Editorial Article Typography (replaces missing @tailwindcss/typography) */
+.editorial-prose {
+  @apply text-slate-700 dark:text-slate-300 text-sm sm:text-base leading-relaxed;
+}
+
+.editorial-prose h2 {
+  @apply text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight mt-10 mb-4 pb-2 border-b border-slate-200/80 dark:border-slate-800/80 scroll-mt-24;
+}
+
+.editorial-prose h3 {
+  @apply text-lg sm:text-xl font-bold text-slate-900 dark:text-white mt-7 mb-3 scroll-mt-24;
+}
+
+.editorial-prose p {
+  @apply my-4 leading-relaxed;
+}
+
+.editorial-prose ul {
+  @apply my-4 pl-6 list-disc space-y-2;
+}
+
+.editorial-prose ol {
+  @apply my-4 pl-6 list-decimal space-y-2;
+}
+
+.editorial-prose li {
+  @apply leading-relaxed;
+}
+
+.editorial-prose strong {
+  @apply font-bold text-slate-900 dark:text-white;
+}
+
+.editorial-prose a {
+  @apply text-sky-600 dark:text-sky-400 font-medium underline underline-offset-2 hover:text-sky-700 dark:hover:text-sky-300 transition-colors;
+}
+
+.editorial-prose code {
+  @apply px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-sky-700 dark:text-sky-300 font-mono text-xs sm:text-sm;
+}
+
+.editorial-prose table {
+  @apply w-full border-collapse my-6 text-xs sm:text-sm;
+}
+
+.editorial-prose th,
+.editorial-prose td {
+  @apply border border-slate-200 dark:border-slate-800 p-3 text-left align-top;
+}
+
+.editorial-prose th {
+  @apply bg-slate-100 dark:bg-slate-800/80 font-bold text-slate-900 dark:text-white;
+}
+
 /* Custom scrollbars */
 ::-webkit-scrollbar {
   width: 8px;

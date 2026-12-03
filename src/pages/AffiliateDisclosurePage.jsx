@@ -12,10 +12,25 @@ import {
   Award
 } from 'lucide-react';
 import { siteConfig, founderData } from '../data/founderData';
+import SEOHead from '../components/SEOHead';
+import {
+  STATIC_PAGE_SEO,
+  buildOrganizationSchema,
+  buildWebPageSchema,
+  buildBreadcrumbSchema
+} from '../utils/seoSchemas';
 
 export default function AffiliateDisclosurePage() {
+  const seo = STATIC_PAGE_SEO.affiliateDisclosure;
+  const schemas = [
+    buildOrganizationSchema(),
+    buildWebPageSchema({ url: seo.path, title: seo.title, description: seo.description }),
+    buildBreadcrumbSchema(seo.breadcrumb)
+  ];
+
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 py-12 sm:py-16 px-4 sm:px-6 lg:px-8 transition-colors">
+      <SEOHead title={seo.title} description={seo.description} path={seo.path} schemas={schemas} />
       <div className="max-w-4xl mx-auto space-y-12">
         
         {/* Breadcrumb */}

@@ -438,7 +438,159 @@ export const softwareTools = [
     testedOrResearched: 'Research-Based & Enterprise Review'
   },
 
-  // 6. DEVELOPER TOOLS & CLOUD (Preserving Vultr)
+  // 7. SECURITY & PRIVACY
+  {
+    id: 'bitwarden-password-manager',
+    category: 'security',
+    name: 'Bitwarden Password Manager',
+    tagline: 'Open-source, end-to-end encrypted password manager with cross-device sync across unlimited devices.',
+    badge: 'Open-Source Security Pick',
+    supportedOS: ['Windows 11/10', 'macOS', 'Linux', 'iOS', 'Android', 'Web / Browser Extensions'],
+    pricing: 'Free (unlimited passwords & devices) / Premium $10.00/yr ($0.83/mo)',
+    pricingVerifiedDate: 'December 2026',
+    primaryPurpose: 'Zero-knowledge AES-256 vault storage, passkey management, and hardware 2FA authentication.',
+    officialUrl: 'https://bitwarden.com',
+    affiliateUrl: 'https://bitwarden.com',
+    buttonLabel: 'Visit Official Website',
+    logo: 'https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&q=80&w=200',
+    keyFeatures: [
+      'Independently audited open-source cryptography (AES-256 & Argon2id key derivation)',
+      'Unlimited password storage and sync across desktop and mobile on Free tier',
+      'Passkey (WebAuthn) storage and built-in Bitwarden Authenticator TOTP on Premium',
+      'Self-hosting Docker option (Vaultwarden / Official Unified) for privacy teams'
+    ],
+    limitations: [
+      'Built-in TOTP authenticator code generator and file attachments require $10/yr Premium tier',
+      'User interface prioritizes utility over consumer polish compared to 1Password'
+    ],
+    pros: [
+      'Unmatched free tier without arbitrary 1-device-type paywalls',
+      'Annual third-party security audits published publicly',
+      'Exceptionally affordable $10/yr Premium pricing'
+    ],
+    cons: [
+      'Emergency access and vault health reports require Premium subscription',
+      'Browser extension autofill occasionally needs manual field selection on custom forms'
+    ],
+    bestSuitedFor: 'Individuals, security-conscious professionals, and families seeking transparent open-source credential security without high subscription costs.',
+    verdict: 'The strongest overall balance of audited zero-knowledge security, cross-platform support, and fair pricing.',
+    testedOrResearched: 'Research-Based & Hands-on Tested'
+  },
+  {
+    id: 'malwarebytes-standard',
+    category: 'security',
+    name: 'Malwarebytes Standard',
+    tagline: 'Focused malware, adware, and malicious website scanner designed to complement built-in OS defenses.',
+    badge: 'Second-Opinion Scanner',
+    supportedOS: ['Windows 11/10', 'macOS', 'iOS', 'Android'],
+    pricing: 'Free On-Demand Scanner / Standard from $44.99/yr (1 device)',
+    pricingVerifiedDate: 'December 2026',
+    primaryPurpose: 'On-demand rootkit/adware cleanup and real-time browser anti-phishing protection.',
+    officialUrl: 'https://www.malwarebytes.com',
+    affiliateUrl: 'https://www.malwarebytes.com',
+    buttonLabel: 'Visit Official Website',
+    logo: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&q=80&w=200',
+    keyFeatures: [
+      'Zero-cost on-demand scanner effective against PUPs, browser hijackers, and adware',
+      'Runs cleanly alongside Windows Defender without conflicting kernel filter drivers',
+      'Web Protection blocks malicious command-and-control domains and tech support scams',
+      'Real-time exploit shield hardens web browsers and office suites (paid tier)'
+    ],
+    limitations: [
+      'Real-time scheduled scanning and exploit shields require an annual subscription',
+      '14-day paid trial activates automatically upon installation unless switched to Free mode'
+    ],
+    pros: [
+      'Best-in-class remediation for potentially unwanted programs (PUPs) and adware',
+      'Lightweight manual scan footprint',
+      'Clear scan quarantine logs'
+    ],
+    cons: [
+      'Aggressive renewal/trial prompts on the free tier',
+      'Annual single-device pricing is higher than multi-device suites'
+    ],
+    bestSuitedFor: 'Windows and macOS users who want a dependable second-opinion malware scanner alongside Microsoft Defender or built-in macOS XProtect.',
+    verdict: 'Essential to keep in any troubleshooting toolkit for manual adware and browser hijacker removal, though Windows Defender covers baseline real-time needs for free.',
+    testedOrResearched: 'Research-Based Evaluation'
+  },
+
+  // 8. PRODUCTIVITY SOFTWARE
+  {
+    id: 'obsidian-notes',
+    category: 'productivity',
+    name: 'Obsidian',
+    tagline: 'Private, local-first Markdown knowledge base and personal wiki stored 100% on your own hard drive.',
+    badge: 'Local-First Knowledge Base',
+    supportedOS: ['Windows', 'macOS', 'Linux', 'iOS', 'Android'],
+    pricing: '100% Free for Personal Use / Optional Sync add-on $4/mo / Commercial $50/yr',
+    pricingVerifiedDate: 'December 2026',
+    primaryPurpose: 'Offline Markdown note-taking, bi-directional linking, and long-term documentation ownership.',
+    officialUrl: 'https://obsidian.md',
+    affiliateUrl: 'https://obsidian.md',
+    buttonLabel: 'Visit Official Website',
+    logo: 'https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&q=80&w=200',
+    keyFeatures: [
+      'Stores notes as standard local .md plain-text files with zero vendor lock-in',
+      'Interactive Graph View and fast instant bi-directional internal links',
+      'Works 100% offline with instant launch and millisecond search indexing',
+      'Rich community plugin ecosystem (Kanban, Dataview, PDF annotation)'
+    ],
+    limitations: [
+      'Built-in Obsidian Sync across devices is a paid optional service ($4/mo billed annually)',
+      'Steeper customization curve compared to turnkey cloud apps like Notion'
+    ],
+    pros: [
+      'Complete ownership: notes remain readable 30 years from now in any text editor',
+      'Zero proprietary cloud database required',
+      'Blazingly fast performance even with 10,000+ notes'
+    ],
+    cons: [
+      'Real-time multiplayer Google-Docs-style collaboration is not native',
+      'Mobile editing relies on iCloud/Obsidian Sync/Syncthing setup'
+    ],
+    bestSuitedFor: 'Writers, software engineers, researchers, and students who value long-term file ownership and offline speed.',
+    verdict: 'The gold standard for permanent personal knowledge management—combining modern graph linking with durable plain-text Markdown files.',
+    testedOrResearched: 'Hands-on Tested & Verified'
+  },
+  {
+    id: 'libreoffice-suite',
+    category: 'productivity',
+    name: 'LibreOffice',
+    tagline: 'Free, open-source desktop office suite compatible with Word (.docx), Excel (.xlsx), and PowerPoint files.',
+    badge: 'Free Perpetual Office Suite',
+    supportedOS: ['Windows 11/10', 'macOS', 'Linux'],
+    pricing: '100% Free & Open Source (MPL-2.0 License)',
+    pricingVerifiedDate: 'December 2026',
+    primaryPurpose: 'Local document authoring, complex spreadsheets, presentations, and offline PDF export without Microsoft 365 fees.',
+    officialUrl: 'https://www.libreoffice.org',
+    affiliateUrl: 'https://www.libreoffice.org',
+    buttonLabel: 'Visit Official Website',
+    logo: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&q=80&w=200',
+    keyFeatures: [
+      'Complete local Writer, Calc, Impress, and Draw applications with zero telemetry',
+      'Native read/write support for OpenDocument (.odt) and OOXML (.docx, .xlsx)',
+      'Built-in direct Export as PDF and hybrid PDF functionality without plugins',
+      'Runs air-gapped offline with zero account sign-in or subscription prompts'
+    ],
+    limitations: [
+      'Heavily macro-dependent Excel financial workbooks (VBA) may require minor macro adaptation',
+      'Classic toolbar ergonomics feel dated out of the box (switchable to Tabbed Ribbon UI)'
+    ],
+    pros: [
+      'Eliminates recurring $69.99–$99.99/yr office suite subscriptions permanently',
+      'Open-source transparency backed by The Document Foundation',
+      'Full feature parity for 95% of academic and business documents'
+    ],
+    cons: [
+      'No built-in cloud real-time co-authoring web workspace',
+      'Default font substitutions on Windows/macOS require saving fonts properly for cross-PC sharing'
+    ],
+    bestSuitedFor: 'Home offices, writers, small businesses, and privacy-focused users wanting a permanent offline alternative to Microsoft 365.',
+    verdict: 'The most capable zero-cost offline office suite available, completely eliminating forced cloud subscriptions for word processing and spreadsheets.',
+    testedOrResearched: 'Hands-on Verified'
+  },
+
+  // 9. DEVELOPER TOOLS & CLOUD (Preserving Vultr)
   {
     id: 'vultr-cloud',
     category: 'developer-tools',

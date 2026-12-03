@@ -1,10 +1,10 @@
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { 
-  ShieldCheck, 
-  ExternalLink, 
-  CheckCircle2, 
-  ArrowRight, 
+import {
+  ShieldCheck,
+  ExternalLink,
+  CheckCircle2,
+  ArrowRight,
   Sparkles,
   HardDrive,
   Database,
@@ -14,9 +14,7 @@ import {
   Cpu,
   Terminal,
   Laptop,
-  AlertTriangle,
-  Clock,
-  BookOpen
+  AlertTriangle
 } from 'lucide-react';
 import { softwareTools } from '../data/softwareData';
 import { blogPosts } from '../data/blogData';
@@ -24,11 +22,29 @@ import { publishedCategories } from '../data/categoriesData';
 import { comparisonsData } from '../data/comparisonData';
 import ComparisonTable from '../components/ComparisonTable';
 import AffiliateNoticeBox from '../components/AffiliateNoticeBox';
+import SEOHead from '../components/SEOHead';
+import NotFoundPage from './NotFoundPage';
+import {
+  buildOrganizationSchema,
+  buildCollectionPageSchema,
+  buildBreadcrumbSchema
+} from '../utils/seoSchemas';
 
 export default function CategoryPage() {
   const { categoryId } = useParams();
 
-  const currentCategory = publishedCategories.find((c) => c.id === categoryId) || publishedCategories[0];
+  const currentCategory = publishedCategories.find((c) => c.id === categoryId);
+
+  if (!currentCategory) {
+    return (
+      <NotFoundPage
+        title="Category Not Found | Infratechs"
+        heading="Category Not Found"
+        message="The software category you requested does not exist. Explore our published software categories and guides."
+      />
+    );
+  }
+
   const tools = softwareTools.filter((s) => s.category === categoryId);
   const relatedPosts = blogPosts.filter((p) => p.category === categoryId);
   const relatedComparison = comparisonsData.find((c) => c.category === categoryId);
@@ -47,12 +63,34 @@ export default function CategoryPage() {
     }
   };
 
+  const categoryUrl = `/category/${currentCategory.id}`;
+  const schemas = [
+    buildOrganizationSchema(),
+    buildCollectionPageSchema({
+      url: categoryUrl,
+      title: `${currentCategory.title} Software Reviews & Guides | Infratechs`,
+      description: currentCategory.shortDescription,
+      items: relatedPosts.map((p) => ({ name: p.title, url: `/blog/${p.slug}` }))
+    }),
+    buildBreadcrumbSchema([
+      { name: 'Home', url: '/' },
+      { name: 'Software', url: '/software' },
+      { name: currentCategory.title, url: categoryUrl }
+    ])
+  ];
+
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 py-12 px-4 sm:px-6 lg:px-8 transition-colors">
+      <SEOHead
+        title={`${currentCategory.title} Software Reviews, Comparisons & Guides | Infratechs`}
+        description={currentCategory.shortDescription}
+        path={categoryUrl}
+        schemas={schemas}
+      />
+
       <div className="max-w-7xl mx-auto space-y-12">
-        
         {/* Breadcrumb */}
-        <nav className="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400">
           <Link to="/" className="hover:text-sky-600 dark:hover:text-sky-400">Home</Link>
           <span>/</span>
           <Link to="/software" className="hover:text-sky-600 dark:hover:text-sky-400">Software</Link>
@@ -61,13 +99,13 @@ export default function CategoryPage() {
         </nav>
 
         {/* Category Header */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 sm:p-10 shadow-sm flex flex-col sm:flex-row items-start sm:items-center gap-6">
+        <header className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 sm:p-10 shadow-sm flex flex-col sm:flex-row items-start sm:items-center gap-6">
           <div className="w-16 h-16 rounded-2xl bg-slate-50 dark:bg-slate-800 flex items-center justify-center border border-slate-200 dark:border-slate-700 shrink-0">
             {getIcon()}
           </div>
           <div className="space-y-2">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300 text-xs font-bold">
-              <ShieldCheck className="w-3.5 h-3.5" /> Published Category Review
+              <ShieldCheck className="w-3.5 h-3.5" /> Published Category Hub
             </div>
             <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
               {currentCategory.title}
@@ -76,14 +114,14 @@ export default function CategoryPage() {
               {currentCategory.shortDescription}
             </p>
           </div>
-        </div>
+        </header>
 
         {/* Disclosure */}
         <AffiliateNoticeBox />
 
         {/* Featured Software in Category */}
         {tools.length > 0 && (
-          <div className="space-y-6">
+          <section className="space-y-6">
             <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
               Evaluated Software in {currentCategory.title}
             </h2>
@@ -164,12 +202,12 @@ export default function CategoryPage() {
                 </div>
               ))}
             </div>
-          </div>
+          </section>
         )}
 
         {/* Side-by-Side Comparison Matrix for this Category */}
         {relatedComparison && (
-          <div className="space-y-6 pt-6">
+          <section className="space-y-6 pt-6">
             <div className="space-y-1">
               <span className="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
                 Detailed Spec Comparison
@@ -199,19 +237,19 @@ export default function CategoryPage() {
               title={relatedComparison.title}
               showDisclosure={false}
             />
-          </div>
+          </section>
         )}
 
         {/* Related Guides & Tutorials in this Category */}
         {relatedPosts.length > 0 && (
-          <div className="space-y-6 pt-6">
+          <section className="space-y-6 pt-6">
             <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
-              Practical Guides & Tutorials in {currentCategory.title}
+              Practical Guides &amp; Tutorials in {currentCategory.title}
             </h2>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {relatedPosts.map((post) => (
-                <div
+                <article
                   key={post.slug}
                   className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 hover:shadow-xl hover:border-sky-500/50 transition-all flex flex-col justify-between group"
                 >
@@ -238,12 +276,11 @@ export default function CategoryPage() {
                       <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                   </div>
-                </div>
+                </article>
               ))}
             </div>
-          </div>
+          </section>
         )}
-
       </div>
     </div>
   );

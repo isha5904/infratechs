@@ -1,66 +1,137 @@
 import React from 'react';
-import { useParams, Link } from 'react-router-dom';
-import { 
-  Calendar, 
-  Clock, 
-  ArrowLeft, 
-  ShieldCheck, 
+import { useParams, Link, useNavigate } from 'react-router-dom';
+import {
+  Calendar,
+  Clock,
+  ArrowLeft,
+  ShieldCheck,
   ExternalLink,
   Award,
-  BookOpen,
   List,
   CheckCircle2,
-  AlertTriangle,
-  Info,
   Link as LinkIcon,
-  User,
-  Share2
+  HelpCircle
 } from 'lucide-react';
 import { blogPosts } from '../data/blogData';
-import { founderData, siteConfig } from '../data/founderData';
+import { founderData } from '../data/founderData';
 import AffiliateNoticeBox from '../components/AffiliateNoticeBox';
+import SEOHead from '../components/SEOHead';
+import NotFoundPage from './NotFoundPage';
+import {
+  buildOrganizationSchema,
+  buildArticleSchema,
+  buildBreadcrumbSchema,
+  buildFaqSchema
+} from '../utils/seoSchemas';
 
 export default function BlogPostPage() {
   const { slug } = useParams();
-  const post = blogPosts.find((p) => p.slug === slug) || blogPosts[0];
+  const navigate = useNavigate();
+  const post = blogPosts.find((p) => p.slug === slug);
+
+  if (!post) {
+    return (
+      <NotFoundPage
+        title="Article Not Found | Infratechs"
+        heading="Article Not Found"
+        message="This guide or software review does not exist or may have moved. Browse our latest guides below."
+      />
+    );
+  }
 
   const relatedArticles = blogPosts
-    .filter((p) => p.slug !== post.slug && (p.category === post.category || (post.relatedSlugs && post.relatedSlugs.includes(p.slug))))
+    .filter(
+      (p) =>
+        p.slug !== post.slug &&
+        (p.category === post.category ||
+          (post.relatedSlugs && post.relatedSlugs.includes(p.slug)))
+    )
     .slice(0, 3);
+
+  const handleProseClick = (e) => {
+    const anchor = e.target.closest('a');
+    if (!anchor) return;
+    const href = anchor.getAttribute('href');
+    if (href && href.startsWith('/')) {
+      e.preventDefault();
+      navigate(href);
+    }
+  };
+
+  const schemas = [
+    buildOrganizationSchema(),
+    buildArticleSchema(post),
+    buildBreadcrumbSchema([
+      { name: 'Home', url: '/' },
+      { name: 'Guides & Reviews', url: '/guides' },
+      { name: post.categoryLabel, url: `/category/${post.category}` },
+      { name: post.title, url: `/blog/${post.slug}` }
+    ]),
+    post.faqs && post.faqs.length > 0 ? buildFaqSchema(post.faqs) : null
+  ];
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 py-12 px-4 sm:px-6 lg:px-8 transition-colors">
+      <SEOHead
+        title={`${post.title} | Infratechs`}
+        description={post.metaDescription || post.excerpt}
+        path={`/blog/${post.slug}`}
+        type="article"
+        image={post.coverImage}
+        publishedTime={post.isoPublishedAt}
+        modifiedTime={post.isoUpdatedAt || post.isoPublishedAt}
+        section={post.categoryLabel}
+        author={post.author?.name}
+        schemas={schemas}
+      />
+
       <div className="max-w-4xl mx-auto space-y-10">
-        
         {/* Breadcrumb Navigation */}
-        <div className="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
-          <div className="flex items-center gap-2">
-            <Link to="/" className="hover:text-sky-600 dark:hover:text-sky-400">Home</Link>
+        <nav aria-label="Breadcrumb" className="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
+          <div className="flex items-center gap-2 flex-wrap">
+            <Link to="/" className="hover:text-sky-600 dark:hover:text-sky-400">
+              Home
+            </Link>
             <span>/</span>
-            <Link to="/guides" className="hover:text-sky-600 dark:hover:text-sky-400">Guides & Reviews</Link>
+            <Link to="/guides" className="hover:text-sky-600 dark:hover:text-sky-400">
+              Guides &amp; Reviews
+            </Link>
             <span>/</span>
-            <span className="text-slate-900 dark:text-slate-200 truncate max-w-xs">{post.title}</span>
+            <Link
+              to={`/category/${post.category}`}
+              className="hover:text-sky-600 dark:hover:text-sky-400"
+            >
+              {post.categoryLabel}
+            </Link>
+            <span>/</span>
+            <span className="text-slate-900 dark:text-slate-200 truncate max-w-[200px] sm:max-w-xs">
+              {post.title}
+            </span>
           </div>
           <Link
             to="/guides"
-            className="hidden sm:inline-flex items-center gap-1 text-sky-600 dark:text-sky-400 font-semibold hover:underline"
+            className="hidden sm:inline-flex items-center gap-1 text-sky-600 dark:text-sky-400 font-semibold hover:underline shrink-0"
           >
             <ArrowLeft className="w-3.5 h-3.5" /> Back to Guides
           </Link>
-        </div>
+        </nav>
 
         {/* Post Header */}
         <header className="space-y-4">
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300 text-xs font-bold">
+            <Link
+              to={`/category/${post.category}`}
+              className="px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300 text-xs font-bold hover:underline"
+            >
               {post.categoryLabel}
-            </span>
+            </Link>
             <span className="inline-flex items-center gap-1 text-xs font-medium text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-1 rounded-full border border-emerald-200 dark:border-emerald-800">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" /> Independent Technology Review
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />{' '}
+              {post.articleType === 'review' ? 'Independent Software Review' : 'Independent Technical Guide'}
             </span>
           </div>
 
-          {/* 1. Clear H1 Title */}
+          {/* 1. Primary H1 Title */}
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight">
             {post.title}
           </h1>
@@ -75,21 +146,26 @@ export default function BlogPostPage() {
             <div className="flex items-center gap-3">
               <img
                 src={post.author.avatar}
-                alt={post.author.name}
+                alt={`${post.author.name} — ${post.author.role}`}
+                width={40}
+                height={40}
+                decoding="async"
                 className="w-10 h-10 rounded-full object-cover ring-2 ring-sky-500"
               />
               <div>
                 <div className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-                  {post.author.name}
+                  <Link to="/about" className="hover:text-sky-600 dark:hover:text-sky-400">
+                    {post.author.name}
+                  </Link>
                   <span className="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2 py-0.5 rounded-full font-medium">
-                    Verified Author
+                    Verified Editor
                   </span>
                 </div>
                 <div className="text-xs text-sky-600 dark:text-sky-400">{post.author.role}</div>
               </div>
             </div>
 
-            <div className="flex items-center gap-4 text-xs text-slate-500 dark:text-slate-400">
+            <div className="flex flex-wrap items-center gap-4 text-xs text-slate-500 dark:text-slate-400">
               <div className="flex items-center gap-1" title="Original Publication Date">
                 <Calendar className="w-3.5 h-3.5" />
                 <span>Published: {post.publishedAt}</span>
@@ -106,11 +182,15 @@ export default function BlogPostPage() {
           </div>
         </header>
 
-        {/* Featured Cover Image */}
-        <div className="relative rounded-3xl overflow-hidden shadow-xl border border-slate-200 dark:border-slate-800">
+        {/* Featured Cover Image (LCP Priority) */}
+        <div className="relative rounded-3xl overflow-hidden shadow-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900">
           <img
             src={post.coverImage}
-            alt={post.title}
+            alt={`${post.title} — Technical Illustration`}
+            width={1200}
+            height={630}
+            fetchPriority="high"
+            decoding="async"
             className="w-full max-h-[460px] object-cover"
           />
         </div>
@@ -123,7 +203,7 @@ export default function BlogPostPage() {
           <div className="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
             <div className="flex items-center gap-2 font-bold text-sm text-slate-900 dark:text-white">
               <Award className="w-4 h-4 text-sky-500" />
-              <span>Key Takeaways & Executive Summary</span>
+              <span>Key Takeaways &amp; Executive Summary</span>
             </div>
             <ul className="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
               {post.keyTakeaways.map((item, idx) => (
@@ -136,9 +216,12 @@ export default function BlogPostPage() {
           </div>
         )}
 
-        {/* 3. Table of Contents */}
+        {/* Table of Contents */}
         {post.tableOfContents && post.tableOfContents.length > 0 && (
-          <nav className="p-6 rounded-3xl bg-slate-100/70 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 space-y-3">
+          <nav
+            aria-label="Table of Contents"
+            className="p-6 rounded-3xl bg-slate-100/70 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 space-y-3"
+          >
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
               <List className="w-4 h-4 text-sky-500" />
               <span>Table of Contents</span>
@@ -161,11 +244,12 @@ export default function BlogPostPage() {
 
         {/* Article Body Content */}
         <article
-          className="prose prose-slate dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 text-sm sm:text-base leading-relaxed space-y-6"
+          onClick={handleProseClick}
+          className="editorial-prose max-w-none"
           dangerouslySetInnerHTML={{ __html: post.contentHtml }}
         />
 
-        {/* Optional Clean Buy / Direct Action Section (e.g. for Wise Cleaner review) */}
+        {/* Optional Clean Buy / Direct Action Section */}
         {post.buySection && (
           <div className="my-10 p-8 rounded-3xl bg-gradient-to-br from-white to-sky-50/50 dark:from-slate-900 dark:to-slate-800/80 border border-slate-200 dark:border-slate-700 shadow-xl space-y-5">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
@@ -173,9 +257,9 @@ export default function BlogPostPage() {
                 <span className="text-[11px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
                   Direct Vendor Recommendation
                 </span>
-                <h3 className="text-xl font-extrabold text-slate-900 dark:text-white mt-1">
+                <h2 className="text-xl font-extrabold text-slate-900 dark:text-white mt-1">
                   {post.buySection.title}
-                </h3>
+                </h2>
               </div>
               <div className="text-right">
                 <span className="text-2xl font-black text-slate-900 dark:text-white">
@@ -215,12 +299,34 @@ export default function BlogPostPage() {
           </div>
         )}
 
-        {/* 15. Sources & Official Reference Links */}
+        {/* Frequently Asked Questions Section (Matching FAQPage Schema) */}
+        {post.faqs && post.faqs.length > 0 && (
+          <section className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+            <div className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-white">
+              <HelpCircle className="w-5 h-5 text-sky-500" />
+              <h2>Frequently Asked Questions</h2>
+            </div>
+            <div className="divide-y divide-slate-200 dark:divide-slate-800">
+              {post.faqs.map((faq, idx) => (
+                <div key={idx} className="py-4 first:pt-0 last:pb-0 space-y-1.5">
+                  <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+                    {faq.question}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                    {faq.answer}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Sources & Official Reference Links */}
         {post.sources && post.sources.length > 0 && (
           <div className="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
               <LinkIcon className="w-4 h-4 text-sky-500" />
-              <span>Official Standards & Documentation Sources</span>
+              <span>Official Standards &amp; Documentation Sources</span>
             </div>
             <ul className="space-y-1.5 text-xs text-slate-600 dark:text-slate-400">
               {post.sources.map((s, idx) => (
@@ -241,17 +347,23 @@ export default function BlogPostPage() {
           </div>
         )}
 
-        {/* 13. Author Information Card */}
+        {/* Author Information Card */}
         <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row items-start sm:items-center gap-6">
           <img
             src={post.author.avatar}
             alt={post.author.name}
+            width={64}
+            height={64}
+            loading="lazy"
+            decoding="async"
             className="w-16 h-16 rounded-2xl object-cover ring-2 ring-sky-500 shrink-0"
           />
           <div className="space-y-1.5">
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 flex-wrap">
               <h3 className="font-bold text-base text-slate-900 dark:text-white">
-                {post.author.name}
+                <Link to="/about" className="hover:text-sky-600 dark:hover:text-sky-400">
+                  {post.author.name}
+                </Link>
               </h3>
               <span className="text-[11px] text-sky-600 dark:text-sky-400 font-semibold bg-sky-50 dark:bg-sky-950 px-2.5 py-0.5 rounded-full">
                 {post.author.role}
@@ -263,12 +375,12 @@ export default function BlogPostPage() {
           </div>
         </div>
 
-        {/* 12. Related Articles */}
+        {/* Related Articles */}
         {relatedArticles.length > 0 && (
           <div className="pt-8 border-t border-slate-200 dark:border-slate-800 space-y-6">
-            <h3 className="text-xl font-bold text-slate-900 dark:text-white">
-              Related Guides & Reviews
-            </h3>
+            <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+              Related Guides &amp; Reviews
+            </h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
               {relatedArticles.map((rel) => (
                 <Link
@@ -280,9 +392,9 @@ export default function BlogPostPage() {
                     <span className="text-[10px] font-bold uppercase text-sky-600 dark:text-sky-400">
                       {rel.categoryLabel}
                     </span>
-                    <h4 className="font-bold text-xs text-slate-900 dark:text-white group-hover:text-sky-600 transition-colors line-clamp-2">
+                    <h3 className="font-bold text-xs text-slate-900 dark:text-white group-hover:text-sky-600 transition-colors line-clamp-2">
                       {rel.title}
-                    </h4>
+                    </h3>
                   </div>
                   <div className="text-[10px] text-slate-400 pt-3 border-t border-slate-100 dark:border-slate-800 mt-3 flex items-center justify-between">
                     <span>{rel.readTime}</span>
@@ -293,7 +405,6 @@ export default function BlogPostPage() {
             </div>
           </div>
         )}
-
       </div>
     </div>
   );

@@ -16,10 +16,29 @@ import {
 import { softwareTools, softwareCategories } from '../data/softwareData';
 import { publishedCategories } from '../data/categoriesData';
 import AffiliateNoticeBox from '../components/AffiliateNoticeBox';
+import SEOHead from '../components/SEOHead';
+import {
+  STATIC_PAGE_SEO,
+  buildOrganizationSchema,
+  buildCollectionPageSchema,
+  buildBreadcrumbSchema
+} from '../utils/seoSchemas';
 
 export default function SoftwareDirectoryPage() {
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
+
+  const seo = STATIC_PAGE_SEO.software;
+  const schemas = [
+    buildOrganizationSchema(),
+    buildCollectionPageSchema({
+      url: seo.path,
+      title: seo.title,
+      description: seo.description,
+      items: publishedCategories.map((c) => ({ name: c.title, url: `/category/${c.id}` }))
+    }),
+    buildBreadcrumbSchema(seo.breadcrumb)
+  ];
 
   const filteredTools = softwareTools.filter((tool) => {
     const matchesCategory = selectedCategory === 'all' || tool.category === selectedCategory;
@@ -32,6 +51,12 @@ export default function SoftwareDirectoryPage() {
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 py-12 px-4 sm:px-6 lg:px-8 transition-colors">
+      <SEOHead
+        title={seo.title}
+        description={seo.description}
+        path={seo.path}
+        schemas={schemas}
+      />
       <div className="max-w-7xl mx-auto space-y-10">
         
         {/* Breadcrumb */}
@@ -103,9 +128,12 @@ export default function SoftwareDirectoryPage() {
                 {/* Header Info */}
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
+                    <Link
+                      to={`/category/${tool.category}`}
+                      className="text-[10px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400 hover:underline"
+                    >
                       {publishedCategories.find((c) => c.id === tool.category)?.title || tool.category}
-                    </span>
+                    </Link>
                     <h2 className="text-lg font-bold text-slate-900 dark:text-white mt-0.5">
                       {tool.name}
                     </h2>

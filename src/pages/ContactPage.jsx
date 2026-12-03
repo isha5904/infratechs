@@ -13,8 +13,21 @@ import {
   AlertCircle
 } from 'lucide-react';
 import { siteConfig, founderData } from '../data/founderData';
+import SEOHead from '../components/SEOHead';
+import {
+  STATIC_PAGE_SEO,
+  buildOrganizationSchema,
+  buildWebPageSchema,
+  buildBreadcrumbSchema
+} from '../utils/seoSchemas';
 
 export default function ContactPage() {
+  const seo = STATIC_PAGE_SEO.contact;
+  const schemas = [
+    buildOrganizationSchema(),
+    buildWebPageSchema({ url: seo.path, title: seo.title, description: seo.description, type: 'ContactPage' }),
+    buildBreadcrumbSchema(seo.breadcrumb)
+  ];
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -66,6 +79,7 @@ export default function ContactPage() {
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 py-12 px-4 sm:px-6 lg:px-8 transition-colors">
+      <SEOHead title={seo.title} description={seo.description} path={seo.path} schemas={schemas} />
       <div className="max-w-6xl mx-auto space-y-12">
         
         {/* Breadcrumb */}

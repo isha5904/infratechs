@@ -1,66 +1,6 @@
 [
   {
     "scheduledDate": "2026-12-06",
-    "slot": "AM",
-    "slug": "pdfgear-offline-ocr-pdf-editor-evaluation",
-    "title": "PDFgear Technical Evaluation: Offline OCR Accuracy, Text Reflow & Local Privacy",
-    "subtitle": "Testing whether a completely free offline PDF editor can genuinely replace $240/year subscriptions for students, freelancers, and home offices.",
-    "category": "pdf",
-    "categoryLabel": "PDF & Documents",
-    "articleType": "review",
-    "featured": false,
-    "readTime": "7 min read",
-    "metaDescription": "Detailed evaluation of PDFgear on Windows and macOS: inline text editing, local OCR processing privacy, watermarking policy, and limits vs Acrobat Pro.",
-    "author": {
-      "name": "Isha Patharia",
-      "role": "Founder & Technology Editor",
-      "avatar": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=200"
-    },
-    "coverImage": "https://images.unsplash.com/photo-1568667256549-094345857637?auto=format&fit=crop&q=80&w=1200",
-    "excerpt": "Most free PDF tools lock saving behind watermarks or force sensitive files through cloud converters. Here is how PDFgear performs offline on real document tasks.",
-    "tableOfContents": [
-      {
-        "id": "local-vs-cloud",
-        "text": "1. Offline Desktop Processing Without File Uploads"
-      },
-      {
-        "id": "editing-and-ocr",
-        "text": "2. Inline Text Editing & Optical Character Recognition"
-      },
-      {
-        "id": "limitations-honest",
-        "text": "3. Honest Limitations Compared to Adobe Acrobat Pro"
-      }
-    ],
-    "keyTakeaways": [
-      "PDFgear edits text, merges pages, and compresses files locally with zero watermarks.",
-      "Ideal for contracts, resumes, tax scans, and academic PDFs where privacy prohibits web uploaders.",
-      "Print shops and legal teams needing CMYK preflight checks or Bates stamping still require Acrobat Pro."
-    ],
-    "contentHtml": "<h2 id=\"local-vs-cloud\">1. Offline Desktop Processing Without File Uploads</h2><p>As detailed in our <a href=\"/blog/how-to-choose-pdf-editor\">PDF Software Buyer Guide</a>, uploading confidential tax returns or legal agreements to random web converters poses real privacy risks. PDFgear installs natively on Windows and macOS, executing page splitting, conversion, and annotation locally without uploading your documents.</p><h2 id=\"editing-and-ocr\">2. Inline Text Editing &amp; Optical Character Recognition</h2><ul><li><strong>Direct Font Substitution:</strong> Allows modifying paragraphs inside existing PDFs while preserving document layout margins.</li><li><strong>OCR Scanning:</strong> Extracts searchable text layers from photographed pages and scanned PDFs.</li></ul><h2 id=\"limitations-honest\">3. Honest Limitations Compared to Adobe Acrobat Pro</h2><p>Compare full capabilities in our <a href=\"/comparisons#pdf-editors-comparison\">PDFgear vs. Acrobat Pro comparison</a>. While PDFgear covers everyday editing free of charge, enterprise teams requiring PKI certificate server validation, court-mandated Bates numbering, or ISO prepress color proofing should remain on Acrobat Pro.</p>",
-    "faqs": [
-      {
-        "question": "Does PDFgear add watermarks on saved PDF files?",
-        "answer": "No. Exports and edits saved using the PDFgear desktop application carry zero watermarks or page count locks."
-      }
-    ],
-    "sources": [
-      {
-        "title": "PDFgear Official Documentation",
-        "url": "https://www.pdfgear.com"
-      },
-      {
-        "title": "ISO 32000-2:2020 PDF Specification",
-        "url": "https://www.iso.org"
-      }
-    ],
-    "relatedSlugs": [
-      "how-to-choose-pdf-editor",
-      "desktop-software-vs-online-tools"
-    ]
-  },
-  {
-    "scheduledDate": "2026-12-06",
     "slot": "PM",
     "slug": "transfer-whatsapp-android-to-iphone-after-setup",
     "title": "How to Transfer WhatsApp Chats Between Android & iPhone After Setup (USB vs. Local Staging)",

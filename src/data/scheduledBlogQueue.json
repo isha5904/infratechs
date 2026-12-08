@@ -1,62 +1,6 @@
 [
   {
     "scheduledDate": "2026-12-08",
-    "slot": "AM",
-    "slug": "postgresql-backup-pitr-recovery-saas-guide",
-    "title": "PostgreSQL Backup Strategies & Point-in-Time Recovery (PITR) for SaaS Applications",
-    "subtitle": "Beyond nightly pg_dump scripts: using Write-Ahead Log (WAL) archiving and tested restore drills to protect multi-tenant production databases.",
-    "category": "developer-tools",
-    "categoryLabel": "Developer Infrastructure",
-    "articleType": "analysis",
-    "featured": false,
-    "readTime": "8 min read",
-    "metaDescription": "Engineering guide to PostgreSQL backups: pg_dump logical exports vs pgBackRest WAL archiving for zero-data-loss Point-in-Time Recovery (PITR).",
-    "author": {
-      "name": "Isha Patharia",
-      "role": "Founder & Technology Editor",
-      "avatar": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=200"
-    },
-    "coverImage": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=1200",
-    "excerpt": "A nightly database dump leaves up to 24 hours of transactions unprotected. Learn how continuous WAL archiving delivers granular point-in-time recovery.",
-    "tableOfContents": [
-      {
-        "id": "logical-vs-physical",
-        "text": "1. Logical Backups (pg_dump) vs. Physical Base Backups"
-      },
-      {
-        "id": "wal-pitr",
-        "text": "2. Continuous WAL Archiving & Point-in-Time Recovery"
-      },
-      {
-        "id": "restore-drills",
-        "text": "3. Monthly Automated Restore Verification"
-      }
-    ],
-    "keyTakeaways": [
-      "Nightly pg_dump exports become too slow past ~50 GB and lose all writes since the last cron window.",
-      "WAL archiving lets teams roll back a production database to the exact second before an accidental DELETE query.",
-      "Always store database snapshots in encrypted object storage separate from compute nodes."
-    ],
-    "contentHtml": "<h2 id=\"logical-vs-physical\">1. Logical Backups (pg_dump) vs. Physical Base Backups</h2><p>When teams launch a <a href=\"/blog/building-scalable-saas-architecture-blueprint\">multi-tenant SaaS application</a>, starting with cron-scheduled <code>pg_dump</code> files works well. Once tables cross tens of gigabytes, logical dump/restore durations spike—and any outage at 4:59 PM loses an entire day of user data.</p><h2 id=\"wal-pitr\">2. Continuous WAL Archiving &amp; Point-in-Time Recovery</h2><p>PostgreSQL records every committed transaction sequentially in Write-Ahead Log (WAL) segments. Pairing periodic physical base backups with continuous encrypted WAL shipping to remote object storage (via tools like <code>pgBackRest</code> or <code>WAL-G</code>) allows rolling back cleanly to any timestamp down to the second.</p><h2 id=\"restore-drills\">3. Monthly Automated Restore Verification</h2><p>As highlighted in our <a href=\"/blog/cloud-hosting-selection-guide-2026\">Cloud Infrastructure Guide</a>, backup encryption keys must live outside the database VM and automated staging restore checks should verify backup integrity monthly.</p>",
-    "faqs": [
-      {
-        "question": "Does WAL archiving impact PostgreSQL write speed?",
-        "answer": "Archiving runs asynchronously after WAL segments fill or flush, imposing minimal overhead on primary transaction latency when shipping to nearby object storage."
-      }
-    ],
-    "sources": [
-      {
-        "title": "PostgreSQL Documentation — Continuous Archiving and PITR",
-        "url": "https://www.postgresql.org/docs/current/continuous-archiving.html"
-      }
-    ],
-    "relatedSlugs": [
-      "building-scalable-saas-architecture-blueprint",
-      "cloud-hosting-selection-guide-2026"
-    ]
-  },
-  {
-    "scheduledDate": "2026-12-08",
     "slot": "PM",
     "slug": "migrate-cloud-notes-to-local-markdown-guide",
     "title": "How to Migrate Google Docs & Notion Workspaces to Plain Markdown Without Losing Structure",

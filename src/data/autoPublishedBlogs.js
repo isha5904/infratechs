@@ -2,6 +2,64 @@
 // Newly scheduled articles published via daily automation appear here (placed right below featured #1 Wise Care 365 Pro).
 export const autoPublishedBlogs = [
   {
+    "slug": "fix-raw-usb-sd-card-partition-recovery",
+    "title": "USB Drive or SD Card Showing as RAW? Safe Recovery Steps Before Reformatting",
+    "subtitle": "Why Windows asks to format your camera SD card, how to extract photos without wiping sectors, and signs of dead flash chips.",
+    "category": "data-recovery",
+    "categoryLabel": "Data Recovery",
+    "articleType": "guide",
+    "featured": false,
+    "readTime": "7 min read",
+    "metaDescription": "What to do when a USB flash drive or SD card turns RAW in Windows: never click Format before scanning partitions and checking previews.",
+    "author": {
+      "name": "Isha Patharia",
+      "role": "Founder & Technology Editor",
+      "avatar": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=200"
+    },
+    "coverImage": "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&q=80&w=1200",
+    "excerpt": "Never click 'Format Disk' when a camera SD card pops up as RAW on Windows. Follow these sector-preserving recovery steps first.",
+    "tableOfContents": [
+      {
+        "id": "why-raw-happens",
+        "text": "1. Why Flash Drives Revert to RAW File Systems"
+      },
+      {
+        "id": "never-chkdsk-raw",
+        "text": "2. Avoid Clicking Format or Running CHKDSK on RAW Media"
+      },
+      {
+        "id": "safe-extraction",
+        "text": "3. Scanning & Previewing Photos Safely"
+      }
+    ],
+    "keyTakeaways": [
+      "A RAW partition usually indicates corrupt exFAT/FAT32 boot sector tables while original file payloads remain intact.",
+      "Do NOT run CHKDSK on RAW photography cards—CHKDSK converts orphaned fragments into unusable .CHK chunks.",
+      "Compare top flash recovery scanners on our Data Recovery comparison matrix before buying a license."
+    ],
+    "contentHtml": "<h2 id=\"why-raw-happens\">1. Why Flash Drives Revert to RAW File Systems</h2><p>Unplugging a USB stick mid-copy or low-battery camera writes often corrupts the partition boot sector or File Allocation Table (FAT). Because Windows can no longer identify exFAT or FAT32 structures, Disk Management labels the volume <strong>RAW</strong> and prompts to format it.</p><h2 id=\"never-chkdsk-raw\">2. Avoid Clicking Format or Running CHKDSK on RAW Media</h2><ul><li><strong>Do NOT click 'Format disk':</strong> Formatting resets index tables and writes fresh file system blocks over parts of the drive.</li><li><strong>Skip CHKDSK /f:</strong> CHKDSK attempts structural repair rather than safe read-only recovery, frequently truncating fragmented RAW camera files.</li></ul><h2 id=\"safe-extraction\">3. Scanning &amp; Previewing Photos Safely</h2><p>Because SD cards and standard USB flash drives do not enforce background SSD TRIM zeroing, signature carving tools succeed reliably here. Always follow our <a href=\"/blog/how-to-choose-data-recovery-software\">data recovery golden rules</a> and compare free trial previews using the tools profiled in our <a href=\"/comparisons#data-recovery-comparison\">Data Recovery Comparison Table</a>.</p>",
+    "faqs": [
+      {
+        "question": "If I already clicked Quick Format on my SD card, is recovery still possible?",
+        "answer": "Yes, often—as long as you stop recording new photos immediately so camera blocks do not overwrite the unallocated sectors."
+      }
+    ],
+    "sources": [
+      {
+        "title": "SD Association — Card Formatting & Maintenance Overview",
+        "url": "https://www.sdcard.org"
+      }
+    ],
+    "relatedSlugs": [
+      "how-to-choose-data-recovery-software",
+      "check-drive-smart-health-before-data-recovery"
+    ],
+    "publishedAt": "December 2026",
+    "lastUpdated": "December 2026",
+    "isoPublishedAt": "2026-12-09",
+    "isoUpdatedAt": "2026-12-09"
+  },
+  {
     "slug": "migrate-cloud-notes-to-local-markdown-guide",
     "title": "How to Migrate Google Docs & Notion Workspaces to Plain Markdown Without Losing Structure",
     "subtitle": "Escaping proprietary cloud databases step-by-step: exporting folders, cleaning image links, and organizing an offline Obsidian vault.",

@@ -1,62 +1,6 @@
 [
   {
     "scheduledDate": "2026-12-10",
-    "slot": "AM",
-    "slug": "libreoffice-writer-calc-vs-paid-office-suites",
-    "title": "LibreOffice Writer & Calc in 2026: Full Compatibility & Feature Audit vs. Paid Office Suites",
-    "subtitle": "How to configure Tabbed Ribbon layout, preserve Microsoft Word fonts, and avoid $70+/year office suite subscriptions on home and small-business PCs.",
-    "category": "productivity",
-    "categoryLabel": "Productivity Software",
-    "articleType": "review",
-    "featured": false,
-    "readTime": "8 min read",
-    "metaDescription": "Practical evaluation of LibreOffice Writer and Calc vs. Microsoft 365: OOXML compatibility tweaks, font metrics, Tabbed UI setup, and lifetime savings.",
-    "author": {
-      "name": "Isha Patharia",
-      "role": "Founder & Technology Editor",
-      "avatar": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=200"
-    },
-    "coverImage": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&q=80&w=1200",
-    "excerpt": "Most frustration with LibreOffice stems from default settings rather than missing features. Three quick tweaks make transitioning from Microsoft Word effortless.",
-    "tableOfContents": [
-      {
-        "id": "three-setup-tweaks",
-        "text": "1. Three Quick Settings to Match Word & Excel Workflows"
-      },
-      {
-        "id": "pdf-export-strength",
-        "text": "2. Native PDF & Hybrid PDF Creation Without Extra Cost"
-      },
-      {
-        "id": "when-paid-excel-needed",
-        "text": "3. When Advanced Excel VBA Macros Still Need Microsoft 365"
-      }
-    ],
-    "keyTakeaways": [
-      "Switch LibreOffice View > User Interface to 'Tabbed' for familiar Ribbon navigation.",
-      "Set default save formats to .docx/.xlsx in Options > Load/Save when collaborating with external Windows users.",
-      "LibreOffice removes ~210+ USD in 3-year office subscription fees while remaining 100% offline."
-    ],
-    "contentHtml": "<h2 id=\"three-setup-tweaks\">1. Three Quick Settings to Match Word &amp; Excel Workflows</h2><p>If you want to cut recurring subscription expenses highlighted in our <a href=\"/blog/how-to-evaluate-software-pricing-subscriptions\">Software TCO Guide</a>, spend five minutes tuning LibreOffice after installation:</p><ol><li><strong>Enable Tabbed UI:</strong> Go to <em>View &gt; User Interface &gt; Tabbed</em>.</li><li><strong>Default to Standard Office Extensions:</strong> Under <em>Tools &gt; Options &gt; Load/Save &gt; General</em>, set Writer/Calc to save <code>.docx</code> and <code>.xlsx</code> if clients expect Microsoft formats.</li><li><strong>Embed Fonts for Print Files:</strong> Enable font embedding for critical formatted invoices or export directly as PDF.</li></ol><h2 id=\"pdf-export-strength\">2. Native PDF &amp; Hybrid PDF Creation Without Extra Cost</h2><p>LibreOffice generates clean ISO-standard PDFs natively without add-on drivers—pairing smoothly with offline editors covered in our <a href=\"/blog/how-to-choose-pdf-editor\">PDF Software Guide</a>.</p><h2 id=\"when-paid-excel-needed\">3. When Advanced Excel VBA Macros Still Need Microsoft 365</h2><p>View side-by-side limits in our <a href=\"/comparisons#productivity-office-comparison\">Productivity Suite Comparison Matrix</a>. Basic formulas, XLOOKUP, and pivot tables translate smoothly, though corporate finance sheets tied to heavy Windows COM/VBA scripting should remain on Microsoft 365.</p>",
-    "faqs": [
-      {
-        "question": "Is LibreOffice completely free for small businesses too?",
-        "answer": "Yes. Released under the MPL-2.0 open-source license, LibreOffice imposes zero commercial licensing fees per seat."
-      }
-    ],
-    "sources": [
-      {
-        "title": "The Document Foundation — LibreOffice Feature Matrix",
-        "url": "https://www.libreoffice.org/discover/libreoffice/"
-      }
-    ],
-    "relatedSlugs": [
-      "local-first-productivity-software-guide",
-      "how-to-evaluate-software-pricing-subscriptions"
-    ]
-  },
-  {
-    "scheduledDate": "2026-12-10",
     "slot": "PM",
     "slug": "windows-utility-telemetry-audit-privacy",
     "title": "Software Telemetry & Bundled Adware Audit: Choosing Lightweight Windows Utilities",
